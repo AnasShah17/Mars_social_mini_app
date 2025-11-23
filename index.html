@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MARS APP — All-in-one (Signup / Login / Feed)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header card">
+  <div class="brand">
+    <div class="logo">MS</div>
+    <div style="line-height:1">
+      <div style="font-weight:700">Mini Social</div>
+      <div class="small">Front-end demo</div>
+    </div>
+  </div>
+
+  <div class="header-controls" id="headerControls">
+  </div>
+</div>
+
+
+<div id="authViews" class="centered">
+  <div id="signupView" class="auth-box card">
+    <h2>Create Account</h2>
+    <div class="small">Make a name & choose profile photo</div>
+    <div style="margin-top:10px">
+      <input id="su_name" class="input" placeholder="Full name" />
+      <input id="su_photo" type="file" accept="image/*" class="input" style="margin-top:8px" />
+      <input id="su_email" class="input" placeholder="Email" style="margin-top:8px" />
+      <input id="su_pass" class="input" placeholder="Password" type="password" style="margin-top:8px" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button id="toLogin" class="btn ghost">Already have account</button>
+        <button id="doSignup" class="btn">Sign Up</button>
+      </div>
+      <div class="small" style="margin-top:10px;color:var(--muted)">Note: demo only — data stored in browser's localStorage.</div>
+    </div>
+  </div>
+
+  <div id="loginView" class="auth-box card hidden">
+    <h2>Login</h2>
+    <div class="small">Enter your email and password</div>
+    <div style="margin-top:10px">
+      <input id="li_email" class="input" placeholder="Email" />
+      <input id="li_pass" class="input" placeholder="Password" type="password" style="margin-top:8px" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button id="toSignup" class="btn ghost">Create account</button>
+        <button id="doLogin" class="btn">Login</button>
+      </div>
+      <div class="small" style="margin-top:10px;color:var(--muted)">Demo accounts (for quick test): <strong>ali@demo / 1234</strong></div>
+    </div>
+  </div>
+</div>
+
+<div id="feedView" class="hidden">
+  <div class="container">
+    <div class="left">
+      <div class="card">
+        <div class="profile-row">
+          <div class="avatar" id="leftAvatar">U</div>
+          <div class="profile-meta">
+            <div id="leftName" style="font-weight:700">Guest</div>
+            <div id="leftEmail" class="small">Please login to post</div>
+          </div>
+        </div>
+
+        <div class="sep"></div>
+
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+          <div style="font-weight:700">Suggestions</div>
+          <div class="small muted">People you may know</div>
+        </div>
+        <div id="suggestions" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Filters</div>
+          <div class="small muted">Sort</div>
+        </div>
+        <div class="chips" style="margin-top:10px">
+          <div class="filter-chip" data-filter="all">All</div>
+          <div class="filter-chip" data-filter="mine">My Posts</div>
+          <div class="filter-chip" data-filter="withImage">With Image</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <select id="sortSelect" class="input">
+            <option value="latest">Latest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="mostLiked">Most Liked</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card post-creator">
+        <div class="row">
+          <div class="avatar" id="creatorAvatar">U</div>
+          <div style="flex:1">
+            <div id="creatorLabel" class="small">Please login or sign up to post</div>
+            <textarea id="postText" placeholder="What's happening?" ></textarea>
+            <input id="postImage" class="input" placeholder="Image URL (optional)" style="margin-top:8px" />
+            <div class="post-actions">
+              <button id="emojiPickerBtn" class="btn ghost">😊 Emojis</button>
+              <button id="postBtn" class="btn">Post</button>
+              <div style="flex:1"></div>
+              <button id="themeToggle" class="btn ghost">Toggle Theme</button>
+            </div>
+            <div id="emojiPicker" class="card hidden" style="position:relative;margin-top:8px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Feed</div>
+          <div class="small muted">Your community</div>
+        </div>
+        <div style="margin-top:8px">
+          <input id="searchInput" class="input" placeholder="Search posts or authors..." />
+        </div>
+        <div id="feed" class="feed" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="editModal" class="modal">
+  <div class="card">
+    <h3>Edit Post</h3>
+    <textarea id="editText" class="input"></textarea>
+    <input id="editImage" class="input" placeholder="Image URL (optional)" style="margin-top:8px" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button id="cancelEdit" class="btn ghost">Cancel</button>
+      <button id="saveEdit" class="btn">Save</button>
+    </div>
+  </div>
+</div>
+
+</body>
+<script src="app.js"></script>
+</html>
